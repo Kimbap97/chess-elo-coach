@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, time, timezone
 from typing import Literal
 
 import httpx
@@ -108,9 +108,9 @@ async def lichess_games(
     username = normalize_username(username)
     params: dict[str, str | int] = {"max": max_games, "clocks": "true", "opening": "true"}
     if since:
-        params["since"] = int(httpx.Timestamp(since.isoformat()).timestamp() * 1000)
+        params["since"] = int(datetime.combine(since, time.min, tzinfo=timezone.utc).timestamp() * 1000)
     if until:
-        params["until"] = int(httpx.Timestamp(until.isoformat()).timestamp() * 1000)
+        params["until"] = int(datetime.combine(until, time.max, tzinfo=timezone.utc).timestamp() * 1000)
     if rated is not None:
         params["rated"] = str(rated).lower()
     if perf_type:

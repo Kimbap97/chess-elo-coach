@@ -1,0 +1,1 @@
+export function EvalBar({cp}:{cp:number}){const h=Math.max(4,Math.min(96,50+cp/12));return <div className="evalbar" aria-label={'Evaluación '+cp+' cp'}><div style={{height:h+'%'}}/><span>{(cp/100).toFixed(1)}</span></div>;}

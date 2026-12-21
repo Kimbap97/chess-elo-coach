@@ -1,1 +1,30 @@
-import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';import {VitePWA} from 'vite-plugin-pwa';export default defineConfig({plugins:[react(),VitePWA({registerType:'autoUpdate',manifest:{name:'Chess Elo Coach',short_name:'Elo Coach',description:'Entrenamiento de ajedrez basado en tus partidas.',theme_color:'#101318',background_color:'#101318',display:'standalone',orientation:'portrait-primary',icons:[{src:'/pwa-192.png',sizes:'192x192',type:'image/png'},{src:'/pwa-512.png',sizes:'512x512',type:'image/png'}]},workbox:{navigateFallback:'index.html',globPatterns:['**/*.{js,css,html,svg,png,woff2}']},devOptions:{enabled:true,type:'module'}})],worker:{format:'es'}});
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: 'Chess Elo Coach',
+        short_name: 'Elo Coach',
+        description: 'Entrenamiento de ajedrez basado en tus partidas.',
+        theme_color: '#101318',
+        background_color: '#101318',
+        display: 'standalone',
+        orientation: 'portrait-primary',
+        icons: [
+          { src: '/pwa-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+        ],
+      },
+      workbox: {
+        navigateFallback: 'index.html',
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+      },
+      devOptions: { enabled: true, type: 'module' },
+    }),
+  ],
+  worker: { format: 'es' },
+});

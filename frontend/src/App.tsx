@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Activity, ArrowUpRight, BookOpen, BrainCircuit, ChartNoAxesCombined, ChessKnight, CircleDot, Link2, Swords, Target } from 'lucide-react';
+import { Activity, ArrowUpRight, BookOpen, BrainCircuit, ChartNoAxesCombined, CircleDot, Link2, Swords, Target } from 'lucide-react';
 
 type Platform = 'chess.com' | 'lichess';
 type Profile = { platform: Platform; username: string; profile_url?: string; ratings?: Record<string, { rating?: number }> };
@@ -27,7 +27,7 @@ export default function App() {
   }
 
   return <main className="shell">
-    <header className="topbar"><a className="brand" href="#"><span className="brand-mark"><ChessKnight size={21}/></span> CHESS<span>ELO</span></a><div className="top-status"><i/> MOTOR DE ENTRENAMIENTO</div></header>
+    <header className="topbar"><a className="brand" href="#"><span className="brand-mark"><CircleDot size={21}/></span> CHESS<span>ELO</span></a><div className="top-status"><i/> MOTOR DE ENTRENAMIENTO</div></header>
     <section className="hero">
       <div className="eyebrow"><span/> TU PROGRESO, CON MÉTODO</div>
       <h1>Deja de jugar por jugar.<br/><em>Empieza a mejorar.</em></h1>

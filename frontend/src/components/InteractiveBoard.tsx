@@ -1,1 +1,25 @@
-import {Chessboard} from 'react-chessboard';export function InteractiveBoard({fen,onMove,arrows=[]}:{fen:string;onMove?:(from:string,to:string)=>boolean;arrows?:Array<{from:string;to:string;color?:string}>}){return <Chessboard options={{position:fen,onPieceDrop:({sourceSquare,targetSquare})=>!!targetSquare&&!!onMove&&onMove(sourceSquare,targetSquare),arrows:arrows.map(a=>({startSquare:a.from,endSquare:a.to,color:a.color??'#72c66b'}))}}/>;}
+import { Chessboard } from 'react-chessboard';
+
+type BoardArrow = { from: string; to: string; color?: string };
+
+type InteractiveBoardProps = {
+  fen: string;
+  onMove?: (from: string, to: string) => boolean;
+  arrows?: BoardArrow[];
+};
+
+export function InteractiveBoard({ fen, onMove, arrows = [] }: InteractiveBoardProps) {
+  return (
+    <Chessboard
+      position={fen}
+      onPieceDrop={(sourceSquare, targetSquare) =>
+        Boolean(targetSquare && onMove?.(sourceSquare, targetSquare))
+      }
+      customArrows={arrows.map(({ from, to, color }) => [
+        from,
+        to,
+        color ?? '#72c66b',
+      ])}
+    />
+  );
+}

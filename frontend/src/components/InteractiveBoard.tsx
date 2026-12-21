@@ -1,6 +1,7 @@
 import { Chessboard } from 'react-chessboard';
+import type { Square } from 'chess.js';
 
-type BoardArrow = { from: string; to: string; color?: string };
+type BoardArrow = { from: Square; to: Square; color?: string };
 
 type InteractiveBoardProps = {
   fen: string;

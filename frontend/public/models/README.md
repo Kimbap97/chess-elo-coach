@@ -1,0 +1,2 @@
+# Modelos ONNX
+Coloca aquí chess_model.onnx. El worker espera entrada float32 [1,8,8,12]. Los modelos tipo Maia necesitan un adaptador específico para su codificación, vocabulario de acciones y salida; no basta renombrar pesos. Usa únicamente modelos con licencia y procedencia verificables. Si el archivo no existe, se usa una heurística local identificada como tal.
